@@ -41,7 +41,7 @@ export async function getPageData(base = "") {
 export const WEATHER_URL =
   "https://api.open-meteo.com/v1/forecast?latitude=18.79&longitude=98.98" +
   "&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FBangkok";
-
+  
 export async function getWeather() {
   const data = await getJSON(WEATHER_URL);
   return {
