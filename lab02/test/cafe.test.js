@@ -83,3 +83,4 @@ test("Stretch 10  namesByCategory groups names by category", { todo: notStarted(
   assert.deepEqual(groups.dessert, ["Mango Sticky Rice", "Coconut Ice Cream"]);
   assert.equal(groups.drink.length, 4);
 });
+

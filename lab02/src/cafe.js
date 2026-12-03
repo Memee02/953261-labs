@@ -1,32 +1,26 @@
+
 // 953261 Lab 2 — Kad Café data functions
-// Rules for this file:
-//   • Use array methods (map, filter, find, reduce, some, ...). No for / while loops.
-//   • Never change (mutate) the arrays or objects you are given — return new ones.
-//   • Each function must RETURN its result. Run `npm test` after every task.
+// Rules:
+// - Use array methods, no for / while loops.
+// - Never mutate the original arrays or objects.
+// - Each function must return its result.
 
 // Task 1 — map
-// Return an array of item names, in menu order.
-// menuNames(menu) → ["Thai Iced Tea", "Americano", ...]
 export function menuNames(menu) {
   return menu.map((item) => item.name);
 }
 
 // Task 2 — filter
-// Return only the items whose `available` is true.
 export function availableItems(menu) {
   return menu.filter((item) => item.available);
 }
 
 // Task 3 — find
-// Return the item with this id, or undefined if there is none.
-// findItem(menu, "F01") → { id: "F01", name: "Khao Soi", ... }
 export function findItem(menu, id) {
   return menu.find((item) => item.id === id);
 }
 
 // Task 4 — filter + map
-// Return the NAMES of the available items in one category.
-// availableIn(menu, "dessert") → ["Mango Sticky Rice", "Coconut Ice Cream"]
 export function availableIn(menu, category) {
   return menu
     .filter((item) => item.available && item.category === category)
@@ -34,79 +28,77 @@ export function availableIn(menu, category) {
 }
 
 // Task 5 — template literal + destructuring
-// Return one line of text for the menu board:
-//   "Thai Iced Tea — 45 THB"
-//   "Butterfly Pea Soda — 50 THB (sold out)"     ← when available is false
-// Hint: start with  const { name, price, available } = item;
 export function menuLine(item) {
   const { name, price, available } = item;
-  return available ? `${name} — ${price} THB` : `${name} — ${price} THB (sold out)`;
+
+  return available
+    ? `${name} — ${price} THB`
+    : `${name} — ${price} THB (sold out)`;
 }
 
 // Task 6 — spread
-// Return a NEW item with the price reduced by `percent`, rounded to a whole baht.
-// The original item must not change.
-// withDiscount({ ..., price: 45 }, 10) → { ..., price: 41 }   (45 × 0.9 = 40.5 → 41)
 export function withDiscount(item, percent) {
-  const discountedPrice = Math.round(item.price * (1 - percent / 100));
+  const discountedPrice = Math.round(
+    item.price * (1 - percent / 100)
+  );
+
   return { ...item, price: discountedPrice };
 }
 
 // Task 7 — reduce + find
-// Return the total price of one order in baht.
-// Each line costs  (price of that menu item) × qty.
-// orderTotal(orders[0], menu) → 160   (2 × 45 + 1 × 70)
 export function orderTotal(order, menu) {
   return order.items.reduce((sum, line) => {
     const found = findItem(menu, line.menuId);
     const price = found ? found.price : 0;
+
     return sum + price * line.qty;
   }, 0);
 }
 
-// Task 8 — map + reduce   (this is quiz Q10 again!)
-// Return the average order total, rounded to 2 decimal places.
-// Return 0 when there are no orders.
+// Task 8 — map + reduce
 export function averageOrder(orders, menu) {
   if (orders.length === 0) return 0;
+
   const totals = orders.map((order) => orderTotal(order, menu));
+
   const sum = totals.reduce((acc, val) => acc + val, 0);
+
   return Number((sum / orders.length).toFixed(2));
 }
 
-// ───────────── Stretch (optional) ─────────────
-
-// Task 9 — return the NAME of the item with the highest total quantity sold.
+// Stretch 9 — best seller
 export function bestSeller(orders, menu) {
   const qtyById = orders.reduce((acc, order) => {
-    order.items.forEach((line) => {
-      acc[line.menuId] = (acc[line.menuId] ?? 0) + line.qty;
-    });
-    return acc;
+    return order.items.reduce((result, line) => ({
+      ...result,
+      [line.menuId]: (result[line.menuId] ?? 0) + line.qty
+    }), acc);
   }, {});
 
   const bestId = Object.keys(qtyById).reduce((topId, id) => {
     if (!topId) return id;
+
     return qtyById[id] > qtyById[topId] ? id : topId;
   }, null);
 
   const item = menu.find((m) => m.id === bestId);
+
   return item ? item.name : undefined;
 }
 
-// Task 10 — group item names by category:
-// { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
+// Stretch 10 — names by category
 export function namesByCategory(menu) {
-  return menu.reduce((acc, item) => {
-    if (!acc[item.category]) {
-      acc[item.category] = [];
-    }
-    acc[item.category].push(item.name);
-    return acc;
-  }, {});
+  return menu.reduce((acc, item) => ({
+    ...acc,
+    [item.category]: [
+      ...(acc[item.category] ?? []),
+      item.name
+    ]
+  }), {});
 }
 
-// My own function (Part D)
+// Part D — My own function
+
 export function cheapDrinks(menu, maxPrice) {
   return menu
     .filter(
