@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | Aimmika Jankoth |
+| **Nickname** | Emmy |
+| **Student ID** | 692115047 |
 | **Section** | 701 |
 
 ## How to run
@@ -28,6 +28,10 @@ _Add a screenshot of your page with the weather line: save it as `screenshot.png
 
 _Write 2–3 sentences in your own words: why does `fetch` need `await` twice? What does your page show while it waits, and when it fails?_
 
+fetch needs await twice because the first one waits for the server to answer and the second one waits for the data to be read. While waiting, my page shows "Loading menu. . ." If it fails the page shows a red message
+
 ## AI-use statement
 
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+
+Yes I used AI to debug some line of code that I dont understand.
