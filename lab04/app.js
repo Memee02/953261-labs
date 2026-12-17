@@ -88,7 +88,7 @@ app.delete("/api/orders/:id", (req, res) => {
   const index = orders.findIndex((order) => order.id === Number(req.params.id));
   if (index === -1) return res.status(404).json({ error: "No order with that id" });
   orders.splice(index, 1);
-  res.sendStatus(204);
+  res.sendStatus(204) ;
 });
 
 // Task 7 — any other /api address → 404 { error: "No route GET /api/pizza" }.  Keep it LAST.
