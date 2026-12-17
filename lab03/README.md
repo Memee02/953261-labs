@@ -34,4 +34,4 @@ fetch needs await twice because the first one waits for the server to answer and
 
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
 
-Yes I used AI to debug some line of code that I dont understand.
+Yes I used AI to debug some line of code that I dont understand.ss
