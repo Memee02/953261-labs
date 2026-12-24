@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | Aimmika Jankoth |
+| **Nickname** | Emmy |
+| **Student ID** | _692115047_ |
 | **Section** | 701 |
 
 ## How to run
@@ -21,7 +21,10 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | Address | Template | Data it gets |
 |---|---|---|
 | `/` | `home.ejs` | `title`, `shop` |
-| _add one row for each of your routes_ | | |
+| `/menu` | `menu.ejs` | `title`, `shop`, `items` |
+| `/menu/:id` | `item.ejs` or `404.ejs` | `title`, `shop`, `item` (when found) |
+| `/about` | `about.ejs` | `title`, `shop` |
+| Any unknown address | `404.ejs` | `title`, `shop` |
 
 ## Screenshot
 
@@ -31,8 +34,8 @@ _Take a screenshot of your /menu page: save it as `screenshot.png` in lab05 and 
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between `<% %>`, `<%= %>` and `<%- %>`? Why do we use partials?_
+`<% %>` runs JavaScript without printing it, `<%= %>` prints an escaped value for safe display, and `<%- %>` prints unescaped output or includes a template. We use partials to reuse common page sections, such as the head, header, and footer, so the layout stays consistent and easier to maintain.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used copilot to help me debug some code that i can not do it by myself
