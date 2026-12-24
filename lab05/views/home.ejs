@@ -1,6 +1,9 @@
 
 <%# … to here. %>
 
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+
 <%# Task 1c: change the fixed text to values, e.g. shop.name  %>
 <h1>Welcome to <%= shop.name %></h1>
 <p>Find us at <%= shop.branch %> Open <%= shop.opens %>–<%= shop.closes %></p>
@@ -8,7 +11,6 @@
 <p><a href="/menu">See the menu →</a></p>
 
 
-<%- include("partials/head") %>
-<%- include("partials/header") %>
+
 <%- include("partials/footer") %>
 <%# … to here. %>
