@@ -13,10 +13,10 @@ app.use(express.static("public")); // only style.css is in public this week
 
 // Task 1a — tell Express that the templates are .ejs files (they are in the views folder).
 // TODO: one line, app.set(…)
-
+app.set("view engine", "ejs");
 // Task 1b — GET / → render views/home.ejs with { title: "Home", shop }
 app.get("/", (req, res) => {
-  res.send("Kad Café is running"); // TODO: change this line to res.render(…)
+  res.render("home", { title: "Home", shop });
 });
 
 // Task 3 — GET /menu → render views/menu.ejs with { title: "Menu", items }
@@ -32,3 +32,6 @@ app.get("/", (req, res) => {
 
 // Task 5 — any other address → status 404, render views/404.ejs.  Keep it LAST.
 // TODO
+app.use((req, res) => {
+  res.status(404).render("404", { title: "Not found" });
+});
